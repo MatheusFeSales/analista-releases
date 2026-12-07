@@ -1,220 +1,220 @@
 {
-    "contagem": {
-        "confirmado": 8,
-        "divergente": 0,
-        "nao_encontrado": 0
+  "contagem": {
+    "confirmado": 8,
+    "divergente": 0,
+    "nao_encontrado": 0
+  },
+  "divergencias": [],
+  "pagina_indicadores": 3,
+  "textract": {
+    "receita_total": "10.812",
+    "lucro_liquido": "5.091",
+    "lucro_liquido_ajustado": "5.327",
+    "roae_anualizado": "26,4%",
+    "indice_eficiencia": "37,8%",
+    "patrimonio_liquido": "81.659",
+    "indice_basileia": "16,3%",
+    "ativos_totais": "944,8"
+  },
+  "oraculo": {
+    "receita_total": "10.812",
+    "lucro_liquido": "5.091",
+    "lucro_liquido_ajustado": "5.327",
+    "roae_anualizado": "26,4%",
+    "indice_eficiencia": "37,8%",
+    "patrimonio_liquido": "81.659",
+    "indice_basileia": "16,3%",
+    "ativos_totais": "944,8"
+  },
+  "analise_texto": {
+    "sentimento": "NEUTRAL",
+    "confianca": {
+      "Positive": 0.00037373226950876415,
+      "Negative": 0.00012667971896007657,
+      "Neutral": 0.9994982481002808,
+      "Mixed": 1.3450165852191276e-06
     },
-    "divergencias": [],
-    "pagina_indicadores": 3,
-    "textract": {
-        "receita_total": "10.812",
-        "lucro_liquido": "5.091",
-        "lucro_liquido_ajustado": "5.327",
-        "roae_anualizado": "26,4%",
-        "indice_eficiencia": "37,8%",
-        "patrimonio_liquido": "81.659",
-        "indice_basileia": "16,3%",
-        "ativos_totais": "944,8"
+    "entidades": {
+      "ORGANIZATION": [
+        "Banco BTG Pactual S.A",
+        "Consumer Finance & Banking"
+      ],
+      "DATE": [
+        "Terceiro trimestre de 2026",
+        "terceiro trimestre de 2026",
+        "30 de setembro de 2026",
+        "30 de junho de 2026"
+      ],
+      "QUANTITY": [
+        "R$10.812,2 milhões",
+        "R$5.327,0 milhões",
+        "R$1,38",
+        "26,4%",
+        "R$944,8 bilhões",
+        "2,1%",
+        "16,3%",
+        "100%",
+        "9.503 10.371 10.812 25.877 31.151",
+        "4.337 4.901 5.091 11.557 14.563",
+        "4.551 5.142 5.327 12.125 15.278",
+        "1,20 1,33 1,38 3,18 3,96",
+        "36,8%",
+        "65.606 79.553 81.659",
+        "11.423.711",
+        "R$ Bilhões",
+        "685,0 925,2 944,8"
+      ]
+    }
+  },
+  "verificacao_texto": {
+    "sentimento": {
+      "comprehend": "NEUTRAL",
+      "oraculo": "POSITIVE",
+      "status": "divergente"
     },
-    "oraculo": {
-        "receita_total": "10.812",
-        "lucro_liquido": "5.091",
-        "lucro_liquido_ajustado": "5.327",
-        "roae_anualizado": "26,4%",
-        "indice_eficiencia": "37,8%",
-        "patrimonio_liquido": "81.659",
-        "indice_basileia": "16,3%",
-        "ativos_totais": "944,8"
+    "organizacoes": {
+      "em_ambos": [
+        "Banco BTG Pactual S.A"
+      ],
+      "so_comprehend": [
+        "Consumer Finance & Banking"
+      ],
+      "so_oraculo": [
+        "Banco Pan"
+      ]
+    }
+  },
+  "resumo_verificacao": "O tom do texto divergiu entre os serviços: o Comprehend indicou NEUTRAL e o modelo de linguagem indicou POSITIVE. A divergência é apenas sinalizada, sem afirmar qual leitura está correta.",
+  "pontos": [
+    {
+      "tema": "resultado",
+      "titulo": "Receita total",
+      "valor": "R$10,8bi",
+      "variacao": "14% crescimento a.a.",
+      "trecho": "Receita total (R$) 10,8bi 3T 26 14% crescimento a.a.",
+      "pagina": 2,
+      "ancorado": true
     },
-    "analise_texto": {
-        "sentimento": "NEUTRAL",
-        "confianca": {
-            "Positive": 0.00037373226950876415,
-            "Negative": 0.00012667971896007657,
-            "Neutral": 0.9994982481002808,
-            "Mixed": 1.3450165852191276e-06
-        },
-        "entidades": {
-            "ORGANIZATION": [
-                "Banco BTG Pactual S.A",
-                "Consumer Finance & Banking"
-            ],
-            "DATE": [
-                "Terceiro trimestre de 2026",
-                "terceiro trimestre de 2026",
-                "30 de setembro de 2026",
-                "30 de junho de 2026"
-            ],
-            "QUANTITY": [
-                "R$10.812,2 milh\u00f5es",
-                "R$5.327,0 milh\u00f5es",
-                "R$1,38",
-                "26,4%",
-                "R$944,8 bilh\u00f5es",
-                "2,1%",
-                "16,3%",
-                "100%",
-                "9.503 10.371 10.812 25.877 31.151",
-                "4.337 4.901 5.091 11.557 14.563",
-                "4.551 5.142 5.327 12.125 15.278",
-                "1,20 1,33 1,38 3,18 3,96",
-                "36,8%",
-                "65.606 79.553 81.659",
-                "11.423.711",
-                "R$ Bilh\u00f5es",
-                "685,0 925,2 944,8"
-            ]
-        }
+    {
+      "tema": "resultado",
+      "titulo": "ROAE ajustado",
+      "valor": "26,4%",
+      "variacao": "",
+      "trecho": "ROAE ajustado 26,4% 3T 26",
+      "pagina": 2,
+      "ancorado": true
     },
-    "verificacao_texto": {
-        "sentimento": {
-            "comprehend": "NEUTRAL",
-            "oraculo": "POSITIVE",
-            "status": "divergente"
-        },
-        "organizacoes": {
-            "em_ambos": [
-                "Banco BTG Pactual S.A"
-            ],
-            "so_comprehend": [
-                "Consumer Finance & Banking"
-            ],
-            "so_oraculo": [
-                "Banco Pan"
-            ]
-        }
+    {
+      "tema": "receita_negocios",
+      "titulo": "Receita de Corporate Lending & Business Banking",
+      "valor": "R$2.766,3 milhões",
+      "variacao": "10,7% no trimestre e 28,4% a.a.",
+      "trecho": "Corporate Lending & Business Banking registrou mais um recorde, com receitas de R$2.766,3 milhões, um aumento de 10,7% no trimestre e de 28,4% em relação ao mesmo período do ano anterior.",
+      "pagina": 4,
+      "ancorado": true
     },
-    "resumo_verificacao": "O tom do texto divergiu entre os servi\u00e7os: o Comprehend indicou NEUTRAL e o modelo de linguagem indicou POSITIVE. A diverg\u00eancia \u00e9 apenas sinalizada, sem afirmar qual leitura est\u00e1 correta.",
-    "pontos": [
-        {
-            "tema": "resultado",
-            "titulo": "Receita total",
-            "valor": "R$10,8bi",
-            "variacao": "14% crescimento a.a.",
-            "trecho": "Receita total (R$) 10,8bi 3T 26 14% crescimento a.a.",
-            "pagina": 2,
-            "ancorado": true
-        },
-        {
-            "tema": "resultado",
-            "titulo": "ROAE ajustado",
-            "valor": "26,4%",
-            "variacao": "",
-            "trecho": "ROAE ajustado 26,4% 3T 26",
-            "pagina": 2,
-            "ancorado": true
-        },
-        {
-            "tema": "receita_negocios",
-            "titulo": "Receita de Corporate Lending & Business Banking",
-            "valor": "R$2.766,3 milh\u00f5es",
-            "variacao": "10,7% no trimestre e 28,4% a.a.",
-            "trecho": "Corporate Lending & Business Banking registrou mais um recorde, com receitas de R$2.766,3 milh\u00f5es, um aumento de 10,7% no trimestre e de 28,4% em rela\u00e7\u00e3o ao mesmo per\u00edodo do ano anterior.",
-            "pagina": 4,
-            "ancorado": true
-        },
-        {
-            "tema": "receita_negocios",
-            "titulo": "Receita de Sales & Trading",
-            "valor": "R$1.735,7 milh\u00f5es",
-            "variacao": "-6,6% em rela\u00e7\u00e3o ao 2T26 e -10,6% em rela\u00e7\u00e3o ao 3T25",
-            "trecho": "As receitas de Sales & Trading totalizaram R$1.735,7 milh\u00f5es no 3T26, 6,6% abaixo do 2T26, em um trimestre de menor atividade no mercado frente \u00e0s elei\u00e7\u00f5es.",
-            "pagina": 12,
-            "ancorado": true
-        },
-        {
-            "tema": "despesas",
-            "titulo": "Despesas operacionais totais",
-            "valor": "R$4.518,6 milh\u00f5es",
-            "variacao": "5,5% em rela\u00e7\u00e3o ao 2T26",
-            "trecho": "As despesas operacionais totalizaram R$4.518,6 milh\u00f5es no 3T26, um aumento de 5,5% em rela\u00e7\u00e3o ao 2T26.",
-            "pagina": 5,
-            "ancorado": true
-        },
-        {
-            "tema": "despesas",
-            "titulo": "\u00cdndice de efici\u00eancia ajustado",
-            "valor": "37,8%",
-            "variacao": "",
-            "trecho": "O \u00edndice de efici\u00eancia ajustado foi de 37,8% no trimestre, impactado pelo crescimento inorg\u00e2nico.",
-            "pagina": 5,
-            "ancorado": true
-        },
-        {
-            "tema": "credito",
-            "titulo": "Portf\u00f3lio de Cr\u00e9dito",
-            "valor": "386bi",
-            "variacao": "25% crescimento a.a.",
-            "trecho": "Portf\u00f3lio de Cr\u00e9dito (R$) 386bi 25% crescimento a.a.",
-            "pagina": 2,
-            "ancorado": true
-        },
-        {
-            "tema": "credito",
-            "titulo": "Qualidade do Cr\u00e9dito",
-            "valor": "",
-            "variacao": "",
-            "trecho": "A qualidade do cr\u00e9dito tamb\u00e9m melhorou no trimestre, suportada por crit\u00e9rios rigorosos de concess\u00e3o.",
-            "pagina": 17,
-            "ancorado": true
-        },
-        {
-            "tema": "capital_liquidez",
-            "titulo": "\u00cdndice de Basileia",
-            "valor": "16,3%",
-            "variacao": "",
-            "trecho": "O nosso \u00cdndice de Basileia, calculado conforme as normas e os regulamentos do Banco Central do Brasil, se aplica apenas ao BTG Pactual. O \u00edndice de Basileia foi de 16,3% no fim do 3T26.",
-            "pagina": 25,
-            "ancorado": true
-        },
-        {
-            "tema": "capital_liquidez",
-            "titulo": "LCR",
-            "valor": "179,4%",
-            "variacao": "",
-            "trecho": "O nosso \u00edndice de cobertura de liquidez (LCR) encerrou o trimestre em 179,4%.",
-            "pagina": 25,
-            "ancorado": true
-        },
-        {
-            "tema": "captacao",
-            "titulo": "Net New Money",
-            "valor": "58bi",
-            "variacao": "",
-            "trecho": "Net New Money (R$) 58bi 3T 26 308bi no LTM 3T26",
-            "pagina": 2,
-            "ancorado": true
-        },
-        {
-            "tema": "captacao",
-            "titulo": "AuM total",
-            "valor": "2,8tri",
-            "variacao": "22% crescimento a.a.",
-            "trecho": "AuC total (R$) 2,8tri 3T 26 22% crescimento a.a.",
-            "pagina": 2,
-            "ancorado": true
-        },
-        {
-            "tema": "eventos_riscos",
-            "titulo": "Aquisi\u00e7\u00e3o do HSBC Uruguai",
-            "valor": "",
-            "variacao": "",
-            "trecho": "Tamb\u00e9m conclu\u00edmos a aquisi\u00e7\u00e3o do HSBC Uruguai e obtivemos aprova\u00e7\u00e3o regulat\u00f3ria para operar como banco no Peru \u2014 dois marcos importantes na consolida\u00e7\u00e3o de nossa presen\u00e7a na Am\u00e9rica Latina.",
-            "pagina": 4,
-            "ancorado": true
-        },
-        {
-            "tema": "eventos_riscos",
-            "titulo": "Risco de mercado",
-            "valor": "",
-            "variacao": "",
-            "trecho": "O VaR m\u00e9dio di\u00e1rio total encerrou o trimestre em 0,23%, ligeira alta em rela\u00e7\u00e3o aos 0,22% registrados no 2T26, mas ainda abaixo da nossa m\u00e9dia hist\u00f3rica, reflexo da abordagem seletiva de risco diante da maior incerteza nos mercados.",
-            "pagina": 23,
-            "ancorado": true
-        }
-    ],
-    "pontos_nao_verificados": [],
-    "modelo_pontos": "us.amazon.nova-pro-v1:0",
-    "resumo": "8 de 8 indicadores foram confirmados de forma independente pelos dois servi\u00e7os de leitura. N\u00e3o houve diverg\u00eancia entre os servi\u00e7os. Tom geral do texto segundo o Comprehend: NEUTRAL. Organiza\u00e7\u00f5es citadas: Banco BTG Pactual S.A, Consumer Finance & Banking. Confirmado significa concord\u00e2ncia entre dois servi\u00e7os, n\u00e3o garantia de exatid\u00e3o. Este resumo \u00e9 informativo e n\u00e3o constitui recomenda\u00e7\u00e3o de investimento.",
-    "tempo_segundos": 18.7
+    {
+      "tema": "receita_negocios",
+      "titulo": "Receita de Sales & Trading",
+      "valor": "R$1.735,7 milhões",
+      "variacao": "-6,6% em relação ao 2T26 e -10,6% em relação ao 3T25",
+      "trecho": "As receitas de Sales & Trading totalizaram R$1.735,7 milhões no 3T26, 6,6% abaixo do 2T26, em um trimestre de menor atividade no mercado frente às eleições.",
+      "pagina": 12,
+      "ancorado": true
+    },
+    {
+      "tema": "despesas",
+      "titulo": "Despesas operacionais totais",
+      "valor": "R$4.518,6 milhões",
+      "variacao": "5,5% em relação ao 2T26",
+      "trecho": "As despesas operacionais totalizaram R$4.518,6 milhões no 3T26, um aumento de 5,5% em relação ao 2T26.",
+      "pagina": 5,
+      "ancorado": true
+    },
+    {
+      "tema": "despesas",
+      "titulo": "Índice de eficiência ajustado",
+      "valor": "37,8%",
+      "variacao": "",
+      "trecho": "O índice de eficiência ajustado foi de 37,8% no trimestre, impactado pelo crescimento inorgânico.",
+      "pagina": 5,
+      "ancorado": true
+    },
+    {
+      "tema": "credito",
+      "titulo": "Portfólio de Crédito",
+      "valor": "386bi",
+      "variacao": "25% crescimento a.a.",
+      "trecho": "Portfólio de Crédito (R$) 386bi 25% crescimento a.a.",
+      "pagina": 2,
+      "ancorado": true
+    },
+    {
+      "tema": "credito",
+      "titulo": "Qualidade do Crédito",
+      "valor": "",
+      "variacao": "",
+      "trecho": "A qualidade do crédito também melhorou no trimestre, suportada por critérios rigorosos de concessão.",
+      "pagina": 17,
+      "ancorado": true
+    },
+    {
+      "tema": "capital_liquidez",
+      "titulo": "Índice de Basileia",
+      "valor": "16,3%",
+      "variacao": "",
+      "trecho": "O nosso Índice de Basileia, calculado conforme as normas e os regulamentos do Banco Central do Brasil, se aplica apenas ao BTG Pactual. O índice de Basileia foi de 16,3% no fim do 3T26.",
+      "pagina": 25,
+      "ancorado": true
+    },
+    {
+      "tema": "capital_liquidez",
+      "titulo": "LCR",
+      "valor": "179,4%",
+      "variacao": "",
+      "trecho": "O nosso índice de cobertura de liquidez (LCR) encerrou o trimestre em 179,4%.",
+      "pagina": 25,
+      "ancorado": true
+    },
+    {
+      "tema": "captacao",
+      "titulo": "Net New Money",
+      "valor": "58bi",
+      "variacao": "",
+      "trecho": "Net New Money (R$) 58bi 3T 26 308bi no LTM 3T26",
+      "pagina": 2,
+      "ancorado": true
+    },
+    {
+      "tema": "captacao",
+      "titulo": "AuM total",
+      "valor": "2,8tri",
+      "variacao": "22% crescimento a.a.",
+      "trecho": "AuC total (R$) 2,8tri 3T 26 22% crescimento a.a.",
+      "pagina": 2,
+      "ancorado": true
+    },
+    {
+      "tema": "eventos_riscos",
+      "titulo": "Aquisição do HSBC Uruguai",
+      "valor": "",
+      "variacao": "",
+      "trecho": "Também concluímos a aquisição do HSBC Uruguai e obtivemos aprovação regulatória para operar como banco no Peru — dois marcos importantes na consolidação de nossa presença na América Latina.",
+      "pagina": 4,
+      "ancorado": true
+    },
+    {
+      "tema": "eventos_riscos",
+      "titulo": "Risco de mercado",
+      "valor": "",
+      "variacao": "",
+      "trecho": "O VaR médio diário total encerrou o trimestre em 0,23%, ligeira alta em relação aos 0,22% registrados no 2T26, mas ainda abaixo da nossa média histórica, reflexo da abordagem seletiva de risco diante da maior incerteza nos mercados.",
+      "pagina": 23,
+      "ancorado": true
+    }
+  ],
+  "pontos_nao_verificados": [],
+  "modelo_pontos": "us.amazon.nova-pro-v1:0",
+  "resumo": "8 de 8 indicadores foram confirmados de forma independente pelos dois serviços de leitura. Não houve divergência entre os serviços. Tom geral do texto segundo o Comprehend: NEUTRAL. Organizações citadas: Banco BTG Pactual S.A, Consumer Finance & Banking. Confirmado significa concordância entre dois serviços, não garantia de exatidão. Este resumo é informativo e não constitui recomendação de investimento.",
+  "tempo_segundos": 18.7
 }
