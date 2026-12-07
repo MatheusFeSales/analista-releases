@@ -1,0 +1,22 @@
+{
+  "erro_textract": {
+    "detectados": 8,
+    "injetados": 8
+  },
+  "erro_oraculo": {
+    "detectados": 8,
+    "injetados": 8
+  },
+  "omissao_textract": {
+    "detectados": 8,
+    "injetados": 8
+  },
+  "erro_correlacionado": {
+    "detectados": 0,
+    "injetados": 8
+  },
+  "alarme_falso": {
+    "alarmes": 0,
+    "pares_corretos": 8
+  }
+}

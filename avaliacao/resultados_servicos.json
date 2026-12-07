@@ -1,0 +1,30 @@
+[
+  {
+    "cenario": "original",
+    "acertos_textract": 8,
+    "acertos_oraculo": 8,
+    "concordancia": 8,
+    "total": 8
+  },
+  {
+    "cenario": "baixa_resolucao",
+    "acertos_textract": 4,
+    "acertos_oraculo": 8,
+    "concordancia": 4,
+    "total": 8
+  },
+  {
+    "cenario": "desfoque",
+    "acertos_textract": 1,
+    "acertos_oraculo": 7,
+    "concordancia": 1,
+    "total": 8
+  },
+  {
+    "cenario": "jpeg_ruim",
+    "acertos_textract": 4,
+    "acertos_oraculo": 8,
+    "concordancia": 4,
+    "total": 8
+  }
+]

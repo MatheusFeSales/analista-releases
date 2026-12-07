@@ -1,0 +1,9 @@
+.chalice/deployments/
+.chalice/venv/
+.chalice/deployed/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+requisicao.json
+.DS_Store
