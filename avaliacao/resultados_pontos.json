@@ -1,0 +1,249 @@
+{
+ "us.amazon.nova-pro-v1:0": {
+  "segundos": 6.5,
+  "pontos": [
+   {
+    "tema": "resultado",
+    "titulo": "Receita total",
+    "resumo": "A receita total no 3T26 foi de R$10,8 bilhões, com crescimento de 13,8% em relação ao mesmo período do ano anterior.",
+    "valor": "10,8bi",
+    "variacao": "13,8% crescimento a.a.",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "resultado",
+    "titulo": "Lucro líquido ajustado",
+    "resumo": "O lucro líquido ajustado no 3T26 foi de R$5,3 bilhões, com crescimento de 17% em relação ao mesmo período do ano anterior.",
+    "valor": "5,3bi",
+    "variacao": "17% crescimento a.a.",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "resultado",
+    "titulo": "ROAE ajustado",
+    "resumo": "O ROAE ajustado no 3T26 foi de 26,4%.",
+    "valor": "26,4%",
+    "variacao": "",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "receita_negocios",
+    "titulo": "Receita de Corporate Lending & Business Banking",
+    "resumo": "A receita de Corporate Lending & Business Banking no 3T26 foi de R$2,766 bilhões, com crescimento de 28% em relação ao mesmo período do ano anterior.",
+    "valor": "2,766bi",
+    "variacao": "28% crescimento a.a.",
+    "pagina": 4,
+    "ancorado": false
+   },
+   {
+    "tema": "receita_negocios",
+    "titulo": "Receita de Investment Banking",
+    "resumo": "A receita de Investment Banking no 3T26 foi de R$412,2 milhões, praticamente estável em relação ao trimestre anterior.",
+    "valor": "412,2mi",
+    "variacao": "estável",
+    "pagina": 4,
+    "ancorado": true
+   },
+   {
+    "tema": "despesas",
+    "titulo": "Despesas operacionais",
+    "resumo": "As despesas operacionais no 3T26 foram de R$4,518 bilhões, com crescimento de 5,5% em relação ao 2T26.",
+    "valor": "4,518bi",
+    "variacao": "5,5% crescimento t.a.t.",
+    "pagina": 5,
+    "ancorado": false
+   },
+   {
+    "tema": "despesas",
+    "titulo": "Índice de eficiência ajustado",
+    "resumo": "O índice de eficiência ajustado no 3T26 foi de 37,8%.",
+    "valor": "37,8%",
+    "variacao": "",
+    "pagina": 5,
+    "ancorado": true
+   },
+   {
+    "tema": "credito",
+    "titulo": "Portfólio de Crédito",
+    "resumo": "O portfólio de crédito no 3T26 foi de R$386 bilhões, com crescimento de 25% em relação ao mesmo período do ano anterior.",
+    "valor": "386bi",
+    "variacao": "25% crescimento a.a.",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "capital_liquidez",
+    "titulo": "Índice de Basileia",
+    "resumo": "O índice de Basileia no 3T26 foi de 16,3%.",
+    "valor": "16,3%",
+    "variacao": "",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "captacao",
+    "titulo": "Net New Money",
+    "resumo": "O Net New Money no 3T26 foi de R$58 bilhões.",
+    "valor": "58bi",
+    "variacao": "",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "eventos_riscos",
+    "titulo": "Aquisições e consolidações",
+    "resumo": "A consolidação do HSBC Uruguai e a aquisição do Banco Pan impactaram os resultados do trimestre.",
+    "valor": "",
+    "variacao": "",
+    "pagina": 6,
+    "ancorado": null
+   }
+  ]
+ },
+ "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+  "segundos": 8.1,
+  "pontos": [
+   {
+    "tema": "resultado",
+    "titulo": "Receita total recorde",
+    "resumo": "Receita total atingiu R$10.812,2 milhões no 3T26, com crescimento de 13,8% em relação ao ano anterior e 4,3% em relação ao trimestre anterior.",
+    "valor": "10.812,2",
+    "variacao": "13,8% a.a.",
+    "pagina": 3,
+    "ancorado": true
+   },
+   {
+    "tema": "resultado",
+    "titulo": "Lucro líquido ajustado e ROAE",
+    "resumo": "Lucro líquido ajustado alcançou R$5.327,0 milhões com ROAE anualizado de 26,4% no 3T26.",
+    "valor": "5.327,0",
+    "variacao": "17% a.a.",
+    "pagina": 3,
+    "pagina_original": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "receita_negocios",
+    "titulo": "Corporate Lending com maior crescimento",
+    "resumo": "Corporate Lending & Business Banking registrou receitas de R$2.766,3 milhões, aumento de 28,4% em relação ao 3T25.",
+    "valor": "2.766,3",
+    "variacao": "28,4% a.a.",
+    "pagina": 4,
+    "ancorado": true
+   },
+   {
+    "tema": "receita_negocios",
+    "titulo": "Investment Banking em desaceleração",
+    "resumo": "Investment Banking gerou receitas de R$412,2 milhões, praticamente estáveis em relação ao trimestre anterior, refletindo desaceleração em cenário pré-eleitoral.",
+    "valor": "412,2",
+    "variacao": "-2% t.t.",
+    "pagina": 4,
+    "ancorado": true
+   },
+   {
+    "tema": "despesas",
+    "titulo": "Índice de eficiência ajustado",
+    "resumo": "Índice de eficiência ajustado foi de 37,8% no 3T26, impactado pelo crescimento inorgânico.",
+    "valor": "37,8%",
+    "variacao": "",
+    "pagina": 5,
+    "ancorado": true
+   },
+   {
+    "tema": "despesas",
+    "titulo": "Despesas operacionais totais",
+    "resumo": "Despesas operacionais totalizaram R$4.518,6 milhões no 3T26, aumento de 5,5% em relação ao 2T26.",
+    "valor": "4.518,6",
+    "variacao": "5,5% t.t.",
+    "pagina": 5,
+    "ancorado": true
+   },
+   {
+    "tema": "credito",
+    "titulo": "Portfólio de crédito em expansão",
+    "resumo": "Portfólio de crédito total atingiu R$386,0 bilhões, com crescimento de 25% em relação ao ano anterior.",
+    "valor": "386,0",
+    "variacao": "25% a.a.",
+    "pagina": 4,
+    "pagina_original": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "credito",
+    "titulo": "Qualidade da carteira por estágio",
+    "resumo": "Classificação de risco mostrou R$402,467 bilhões em Estágio 1, R$11,437 bilhões em Estágio 2 e R$19,595 bilhões em Estágio 3.",
+    "valor": "433,499",
+    "variacao": "",
+    "pagina": 25,
+    "ancorado": true
+   },
+   {
+    "tema": "capital_liquidez",
+    "titulo": "Índice de Basileia",
+    "resumo": "Índice de Basileia encerrou o trimestre em 16,3%, com Nível I em 11,6% e Nível II em 1,3%.",
+    "valor": "16,3%",
+    "variacao": "",
+    "pagina": 3,
+    "ancorado": true
+   },
+   {
+    "tema": "capital_liquidez",
+    "titulo": "VaR e cobertura de liquidez",
+    "resumo": "VaR médio diário foi de 0,23% do patrimônio líquido médio e LCR encerrou em 179,4%.",
+    "valor": "0,23%",
+    "variacao": "",
+    "pagina": 23,
+    "ancorado": true
+   },
+   {
+    "tema": "captacao",
+    "titulo": "Net New Money e AuC",
+    "resumo": "Net New Money atingiu R$58 bilhões no 3T26 com R$308 bilhões no LTM 3T26, e AuC total alcançou R$2,8 trilhões.",
+    "valor": "2,8",
+    "variacao": "22% a.a.",
+    "pagina": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "captacao",
+    "titulo": "Captação líquida em Asset Management e Wealth",
+    "resumo": "Asset Management registrou captação líquida de R$27,9 bilhões e Wealth Management & Personal Banking de R$30,2 bilhões no trimestre.",
+    "valor": "58,1",
+    "variacao": "",
+    "pagina": 4,
+    "ancorado": false
+   },
+   {
+    "tema": "capital_liquidez",
+    "titulo": "Unsecured Funding em crescimento",
+    "resumo": "Unsecured Funding totalizou R$436,1 bilhões ao final do 3T26, crescimento de 32% em relação ao ano anterior.",
+    "valor": "436,1",
+    "variacao": "32% a.a.",
+    "pagina": 23,
+    "pagina_original": 2,
+    "ancorado": true
+   },
+   {
+    "tema": "eventos_riscos",
+    "titulo": "Aquisições e expansão na América Latina",
+    "resumo": "BTG Pactual concluiu aquisição do HSBC Uruguai e obteve aprovação regulatória para operar como banco no Peru, consolidando presença na região.",
+    "valor": "",
+    "variacao": "",
+    "pagina": 4,
+    "ancorado": null
+   },
+   {
+    "tema": "eventos_riscos",
+    "titulo": "Cenário macroeconômico desafiador",
+    "resumo": "Sales & Trading apresentou receitas de R$1.735,7 milhões em ambiente macroeconômico desafiador, com gestão disciplinada de riscos.",
+    "valor": "",
+    "variacao": "",
+    "pagina": 4,
+    "ancorado": null
+   }
+  ]
+ }
+}
