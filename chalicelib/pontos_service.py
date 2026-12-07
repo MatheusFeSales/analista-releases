@@ -1,9 +1,12 @@
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
+
 import boto3
 from botocore.config import Config
 
-MODELO_PONTOS = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+MODELO_PONTOS = "us.amazon.nova-pro-v1:0"
+MODELO_RESERVA = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 cliente = boto3.client(
     "bedrock-runtime",
@@ -23,6 +26,11 @@ TEMAS = {
     "eventos_riscos": "Eventos relevantes e riscos citados no texto (qualitativo)",
 }
 
+GRUPOS = [
+    ["resultado", "receita_negocios", "despesas"],
+    ["credito", "capital_liquidez", "captacao", "eventos_riscos"],
+]
+
 
 def montar_texto(textos, paginas=None):
     numeros_pagina = paginas or range(1, len(textos) + 1)
@@ -32,19 +40,22 @@ def montar_texto(textos, paginas=None):
     return "\n\n".join(partes)[:LIMITE_CARACTERES]
 
 
-def montar_prompt(texto_documento):
-    temas = "\n".join("- " + chave + ": " + desc for chave, desc in TEMAS.items())
+def montar_prompt(texto_documento, chaves):
+    temas = "\n".join("- " + chave + ": " + TEMAS[chave] for chave in chaves)
     return (
         "Abaixo está o texto de um release de resultados, com marcadores [PÁGINA n].\n"
-        "Extraia os principais pontos, no máximo 2 por tema, usando estes temas:\n"
+        "Extraia os principais pontos, no máximo 2 por tema, usando SOMENTE estes temas:\n"
         + temas + "\n\n"
         "Responda SOMENTE com um objeto JSON no formato:\n"
         '{"pontos": [{"tema": "<chave do tema>", "titulo": "<título curto>", '
-        '"resumo": "<uma frase factual>", "valor": "<número principal copiado do texto>", '
-        '"variacao": "<variação copiada do texto, ou vazio>", "pagina": <número da página de origem>}]}\n'
-        "Regras: copie os números exatamente como aparecem no texto, mantendo a vírgula decimal; "
-        "NUNCA calcule diferenças nem arredonde; cada número deve existir literalmente no texto; "
-        "indique a página onde o número aparece; para pontos qualitativos deixe valor e variacao vazios; "
+        '"valor": "<número principal copiado do texto>", '
+        '"variacao": "<variação copiada do texto, ou vazio>", '
+        '"trecho": "<cópia LITERAL, de até 150 caracteres, de uma frase do texto que contém o valor>", '
+        '"pagina": <número da página de origem>}]}\n'
+        "Regras: copie os números exatamente como aparecem no texto, mantendo a vírgula decimal e a unidade original; "
+        "NUNCA calcule diferenças, converta unidades nem arredonde; "
+        "o trecho deve ser copiado palavra por palavra de uma única página, sem alterar nada; "
+        "para pontos qualitativos deixe valor e variacao vazios, mas informe o trecho; "
         "descreva fatos, sem opinião nem recomendação de investimento.\n\n"
         "TEXTO:\n" + texto_documento
     )
@@ -59,28 +70,48 @@ def aparece(numero, texto):
     return re.search(padrao, texto) is not None
 
 
+def normalizar_espacos(texto):
+    return re.sub(r"\s+", " ", texto or "").strip().lower()
+
+
+def achar_trecho(trecho, textos, enviadas):
+    alvo = normalizar_espacos(trecho).strip(" .\"'…")
+    if not alvo:
+        return []
+    return [p for p in enviadas if alvo in normalizar_espacos(textos[p - 1])]
+
+
 def esta_ancorado(ponto, textos, paginas=None):
+    enviadas = list(paginas) if paginas else list(range(1, len(textos) + 1))
+    trecho = str(ponto.get("trecho", "") or "")
     valores = numeros(str(ponto.get("valor", "")))
     achados = valores + numeros(str(ponto.get("variacao", "")))
-    if not achados:
-        return None
-    enviadas = list(paginas) if paginas else list(range(1, len(textos) + 1))
-    onde = {n: [p for p in enviadas if aparece(n, textos[p - 1])] for n in achados}
-    if any(not locais for locais in onde.values()):
+
+    if not trecho:
+        return None if not achados else False
+
+    onde_trecho = achar_trecho(trecho, textos, enviadas)
+    if not onde_trecho:
         return False
-    referencia = valores[0] if valores else achados[0]
+    if any(not aparece(n, trecho) for n in valores):
+        return False
+    for n in achados:
+        if not any(aparece(n, textos[p - 1]) for p in enviadas):
+            return False
+
     citada = ponto.get("pagina")
-    if citada not in onde[referencia]:
+    if citada not in onde_trecho:
         ponto["pagina_original"] = citada
-        ponto["pagina"] = onde[referencia][0]
+        ponto["pagina"] = onde_trecho[0]
     return True
 
 
-def extrair_pontos(textos, paginas=None, modelo=MODELO_PONTOS):
+def extrair_pontos(textos, paginas=None, modelo=MODELO_PONTOS, chaves=None):
+    chaves = chaves or list(TEMAS)
     resposta = cliente.converse(
         modelId=modelo,
-        messages=[{"role": "user", "content": [{"text": montar_prompt(montar_texto(textos, paginas))}]}],
-        inferenceConfig={"maxTokens": 4000},
+        messages=[{"role": "user", "content": [{"text": montar_prompt(montar_texto(textos, paginas), chaves)}]}],
+        inferenceConfig={"maxTokens": 3000},
     )
     blocos = resposta["output"]["message"]["content"]
     saida = "".join(b["text"] for b in blocos if "text" in b)
@@ -90,11 +121,18 @@ def extrair_pontos(textos, paginas=None, modelo=MODELO_PONTOS):
         ponto["ancorado"] = esta_ancorado(ponto, textos, paginas)
     return pontos
 
-MODELO_RESERVA = "us.amazon.nova-pro-v1:0"
+
+def extrair_grupo(textos, paginas, chaves):
+    try:
+        return extrair_pontos(textos, paginas, MODELO_PONTOS, chaves), MODELO_PONTOS
+    except Exception:
+        return extrair_pontos(textos, paginas, MODELO_RESERVA, chaves), MODELO_RESERVA
 
 
 def extrair_pontos_com_reserva(textos, paginas=None):
-    try:
-        return extrair_pontos(textos, paginas, MODELO_PONTOS), MODELO_PONTOS
-    except Exception:
-        return extrair_pontos(textos, paginas, MODELO_RESERVA), MODELO_RESERVA
+    with ThreadPoolExecutor(max_workers=len(GRUPOS)) as pool:
+        futuros = [pool.submit(extrair_grupo, textos, paginas, grupo) for grupo in GRUPOS]
+        resultados = [futuro.result() for futuro in futuros]
+    pontos = [ponto for pontos_grupo, _ in resultados for ponto in pontos_grupo]
+    modelos = sorted({modelo for _, modelo in resultados})
+    return pontos, " + ".join(modelos)
